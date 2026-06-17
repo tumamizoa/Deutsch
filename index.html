@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>German A1 — Learn German</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Expanded:wght@700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#EDE8DB;
+  --paper-line:#CFC8B4;
+  --ink:#19191A;
+  --ink-soft:#4A4842;
+  --blue:#1D3F72;
+  --blue-soft:#3A5C8F;
+  --red:#C0392B;
+  --red-soft:#D9695C;
+  --yellow:#E3A23B;
+  --yellow-soft:#EFC07A;
+  --white:#FFFCF6;
+  --radius:0px;
+  --sidebar-w:268px;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--cream);
+  color:var(--ink);
+  font-family:'IBM Plex Sans',sans-serif;
+  font-size:16px;
+  line-height:1.5;
+  min-height:100vh;
+}
+h1,h2,h3,.display{
+  font-family:'Archivo Expanded',sans-serif;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:0.01em;
+  margin:0;
+}
+.mono{font-family:'IBM Plex Mono',monospace;}
+a{color:inherit;}
+button{font-family:inherit;cursor:pointer;}
+
+/* ---------- Layout ---------- */
+.app{display:flex;min-height:100vh;}
+.topbar{
+  display:none;
+  position:sticky;top:0;z-index:30;
+  background:var(--ink);
+  color:var(--white);
+  padding:14px 16px;
+  align-items:center;
+  justify-content:space-between;
+}
+.topbar .display{font-size:18px;color:var(--white);}
+.menu-btn{
+  background:none;border:2px solid var(--white);color:var(--white);
+  width:38px;height:38px;display:flex;align-items:center;justify-content:center;
+  font-size:18px;
+}
+
+.sidebar{
+  width:var(--sidebar-w);
+  flex:0 0 var(--sidebar-w);
+  background:var(--ink);
+  color:var(--white);
+  border-right:5px solid var(--ink);
+  position:sticky;top:0;height:100vh;overflow-y:auto;
+  padding:26px 0 40px;
+}
+.sidebar .brand{
+  padding:0 22px 22px;
+  border-bottom:3px solid rgba(255,255,255,0.18);
+  margin-bottom:18px;
+}
+.sidebar .brand .display{font-size:26px;line-height:1.05;color:var(--white);}
+.sidebar .brand .sub{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;letter-spacing:0.08em;color:var(--yellow-soft);
+  margin-top:6px;text-transform:uppercase;
+}
+.nav-group{margin-bottom:22px;}
+.nav-group-label{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;letter-spacing:0.12em;color:rgba(255,255,255,0.45);
+  padding:0 22px;margin-bottom:8px;text-transform:uppercase;
+}
+.nav-item{
+  display:flex;align-items:center;gap:12px;
+  padding:9px 22px;
+  font-size:14px;font-weight:500;
+  color:rgba(255,255,255,0.78);
+  border-left:4px solid transparent;
+  background:none;border-top:none;border-right:none;border-bottom:none;
+  width:100%;text-align:left;
+}
+.nav-item:hover{background:rgba(255,255,255,0.06);color:var(--white);}
+.nav-item.active{
+  background:rgba(255,255,255,0.1);
+  border-left-color:var(--yellow);
+  color:var(--white);font-weight:600;
+}
+.nav-shape{flex:0 0 auto;}
+.nav-item .unit-num{font-family:'IBM Plex Mono',monospace;font-size:11px;opacity:0.6;}
+
+main{flex:1;min-width:0;padding:44px 48px 90px;max-width:980px;}
+
+/* ---------- Shapes (Bauhaus signature system) ---------- */
+.shape-circle{width:16px;height:16px;border-radius:50%;background:var(--blue);}
+.shape-square{width:14px;height:14px;background:var(--red);}
+.shape-triangle{width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:15px solid var(--yellow);}
+.shape-lg.shape-circle{width:34px;height:34px;}
+.shape-lg.shape-square{width:30px;height:30px;}
+.shape-lg.shape-triangle{border-left:17px solid transparent;border-right:17px solid transparent;border-bottom:30px solid var(--yellow);}
+
+/* ---------- Generic blocks ---------- */
+.rule{height:4px;background:var(--ink);margin:28px 0;border:none;}
+.rule-thin{height:1px;background:var(--paper-line);margin:18px 0;border:none;}
+.eyebrow{
+  font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.1em;
+  text-transform:uppercase;color:var(--ink-soft);margin-bottom:8px;display:block;
+}
+.unit-header{display:flex;align-items:center;gap:18px;margin-bottom:6px;}
+.unit-header h1{font-size:30px;}
+.unit-sub{font-size:16px;color:var(--ink-soft);margin-top:4px;}
+
+.card{
+  background:var(--white);
+  border:3px solid var(--ink);
+  padding:20px;
+}
+.grid{display:grid;gap:14px;}
+.grid-vocab{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));}
+
+.vocab-card{
+  background:var(--white);border:3px solid var(--ink);padding:16px 16px 14px;
+  position:relative;
+}
+.vocab-card .de{font-family:'Archivo Expanded',sans-serif;font-weight:800;font-size:18px;text-transform:none;}
+.vocab-card .pron{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--blue-soft);margin-top:4px;}
+.vocab-card .en{font-size:14px;color:var(--ink-soft);margin-top:8px;border-top:1px solid var(--paper-line);padding-top:8px;}
+
+.grammar-note{border-left:6px solid var(--blue);background:var(--white);padding:16px 18px;margin-bottom:14px;}
+.grammar-note h3{font-size:15px;color:var(--blue);margin-bottom:8px;}
+.grammar-note p{margin:0 0 8px;font-size:15px;}
+.grammar-note p:last-child{margin-bottom:0;}
+table.gram-table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px;}
+table.gram-table th,table.gram-table td{border:1px solid var(--paper-line);padding:7px 10px;text-align:left;}
+table.gram-table th{background:var(--cream);font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.04em;text-transform:uppercase;}
+
+.dialogue{background:var(--white);border:3px solid var(--ink);padding:18px 20px;}
+.dialogue .line{display:grid;grid-template-columns:90px 1fr;gap:14px;margin-bottom:10px;}
+.dialogue .speaker{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--red);font-weight:600;padding-top:2px;}
+.dialogue .de-line{font-weight:600;}
+.dialogue .en-line{font-size:13px;color:var(--ink-soft);margin-top:2px;}
+
+/* ---------- Buttons ---------- */
+.btn{
+  border:3px solid var(--ink);background:var(--white);color:var(--ink);
+  padding:11px 22px;font-weight:700;font-size:14px;letter-spacing:0.02em;
+  text-transform:uppercase;font-family:'IBM Plex Sans',sans-serif;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.btn:hover{background:var(--ink);color:var(--white);}
+.btn-primary{background:var(--blue);border-color:var(--blue);color:var(--white);}
+.btn-primary:hover{background:var(--ink);border-color:var(--ink);}
+.btn-yellow{background:var(--yellow);border-color:var(--ink);color:var(--ink);}
+.btn-yellow:hover{background:var(--ink);color:var(--white);}
+.btn-ghost{background:none;}
+.btn[disabled]{opacity:0.4;cursor:not-allowed;}
+
+/* ---------- Dashboard ---------- */
+.stats-row{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:30px;}
+.stat-box{background:var(--ink);color:var(--white);padding:18px 22px;flex:1;min-width:150px;}
+.stat-box .num{font-family:'Archivo Expanded',sans-serif;font-weight:800;font-size:34px;}
+.stat-box .label{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;opacity:0.7;margin-top:4px;}
+
+.unit-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;}
+.unit-tile{
+  background:var(--white);border:3px solid var(--ink);padding:18px;cursor:pointer;
+  position:relative;overflow:hidden;
+}
+.unit-tile:hover{background:var(--cream);}
+.unit-tile .tile-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.unit-tile .tile-num{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-soft);}
+.unit-tile h3{font-size:17px;text-transform:none;font-weight:800;}
+.unit-tile .tile-sub{font-size:13px;color:var(--ink-soft);margin-top:3px;}
+.tile-status{
+  font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.06em;text-transform:uppercase;
+  margin-top:12px;padding:4px 8px;display:inline-block;border:1px solid var(--ink);
+}
+.tile-status.done{background:var(--blue);color:var(--white);border-color:var(--blue);}
+.tile-status.progress{background:var(--yellow);border-color:var(--ink);}
+
+/* Stamp (signature element) */
+.stamp{
+  position:absolute;top:14px;right:-30px;
+  width:120px;text-align:center;
+  transform:rotate(18deg);
+  border:3px solid var(--red);color:var(--red);
+  font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:11px;
+  letter-spacing:0.08em;padding:4px 0;text-transform:uppercase;
+  background:rgba(255,255,255,0.6);
+}
+
+/* ---------- Quiz ---------- */
+.quiz-q{margin-bottom:18px;}
+.quiz-q .q-text{font-weight:700;font-size:17px;margin-bottom:12px;}
+.quiz-opt{
+  display:block;width:100%;text-align:left;
+  background:var(--white);border:3px solid var(--ink);
+  padding:12px 16px;margin-bottom:10px;font-size:15px;font-weight:500;
+}
+.quiz-opt:hover{background:var(--cream);}
+.quiz-opt.correct{background:var(--blue);color:var(--white);border-color:var(--blue);}
+.quiz-opt.incorrect{background:var(--red);color:var(--white);border-color:var(--red);}
+.quiz-opt.disabled-opt{opacity:0.55;}
+.quiz-feedback{margin-top:6px;font-size:14px;padding:10px 14px;background:var(--cream);border-left:4px solid var(--ink-soft);}
+.quiz-progress{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-soft);margin-bottom:14px;}
+.score-screen{text-align:center;padding:30px 0;}
+.score-screen .big-score{font-family:'Archivo Expanded',sans-serif;font-weight:800;font-size:54px;}
+
+/* ---------- Flashcards ---------- */
+.flash-wrap{display:flex;flex-direction:column;align-items:center;gap:22px;padding:10px 0 30px;}
+.flash-stage{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-soft);}
+.flashcard{
+  width:100%;max-width:420px;height:240px;
+  perspective:1200px;
+}
+.flashcard-inner{
+  position:relative;width:100%;height:100%;
+  transition:transform 0.5s;transform-style:preserve-3d;
+  cursor:pointer;
+}
+.flashcard.flipped .flashcard-inner{transform:rotateY(180deg);}
+.flash-face{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border:4px solid var(--ink);background:var(--white);
+  backface-visibility:hidden;padding:20px;text-align:center;
+}
+.flash-face.back{transform:rotateY(180deg);background:var(--blue);color:var(--white);border-color:var(--blue);}
+.flash-face .word{font-family:'Archivo Expanded',sans-serif;font-weight:800;font-size:28px;text-transform:none;}
+.flash-face .pron{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--blue-soft);margin-top:10px;}
+.flash-face.back .en{font-size:20px;font-weight:600;}
+.flash-face .hint{position:absolute;bottom:14px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:0.06em;}
+.flash-face.back .hint{color:rgba(255,255,255,0.65);}
+.flash-actions{display:flex;gap:14px;}
+.empty-state{text-align:center;padding:50px 20px;background:var(--white);border:3px dashed var(--ink-soft);}
+
+/* ---------- Typing test ---------- */
+.type-setup{background:var(--white);border:3px solid var(--ink);padding:28px;text-align:center;}
+.type-setup select{
+  font-family:'IBM Plex Mono',monospace;font-size:14px;padding:9px 12px;
+  border:3px solid var(--ink);background:var(--white);color:var(--ink);margin:6px;
+}
+.type-row{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:18px 0;}
+.type-field{display:flex;flex-direction:column;align-items:flex-start;font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-soft);}
+.type-card{background:var(--white);border:3px solid var(--ink);padding:40px 24px;text-align:center;}
+.type-prompt{font-family:'Archivo Expanded',sans-serif;font-weight:800;font-size:26px;margin:14px 0 22px;text-transform:none;}
+.type-input{
+  font-family:'IBM Plex Mono',monospace;font-size:20px;padding:13px 16px;width:100%;max-width:380px;
+  border:3px solid var(--ink);text-align:center;background:var(--cream);
+}
+.type-input.correct-input{border-color:var(--blue);background:var(--white);}
+.type-input.incorrect-input{border-color:var(--red);background:var(--white);}
+.type-feedback{margin-top:18px;font-size:15px;}
+.type-feedback.ok{color:var(--blue);font-weight:700;}
+.type-feedback.bad{color:var(--red);font-weight:700;}
+.type-feedback .answer-detail{display:block;margin-top:6px;font-size:13px;color:var(--ink-soft);font-weight:500;}
+.level-pill{
+  display:inline-flex;align-items:center;gap:8px;font-family:'IBM Plex Mono',monospace;
+  font-size:12px;text-transform:uppercase;letter-spacing:0.06em;
+}
+.level-bar-track{width:120px;height:8px;background:rgba(255,255,255,0.25);position:relative;}
+.level-bar-fill{position:absolute;left:0;top:0;height:100%;background:var(--yellow);}
+.mistake-table{width:100%;border-collapse:collapse;margin-top:16px;font-size:14px;}
+.mistake-table th,.mistake-table td{border:1px solid var(--paper-line);padding:7px 10px;text-align:left;}
+.mistake-table th{background:var(--cream);font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;}
+.mistake-table .given{color:var(--red);}
+.mistake-table .correct-ans{color:var(--blue);}
+
+/* ---------- Pronunciation / Reference tables ---------- */
+.pron-section{margin-bottom:30px;}
+.pron-section h2{font-size:18px;color:var(--blue);margin-bottom:10px;}
+
+/* ---------- misc ---------- */
+.lead{font-size:17px;color:var(--ink-soft);max-width:640px;}
+.section-title{font-size:22px;margin:36px 0 14px;}
+.footer-note{margin-top:60px;padding-top:20px;border-top:3px solid var(--ink);font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-soft);}
+.reset-link{background:none;border:none;text-decoration:underline;color:var(--ink-soft);font-size:12px;font-family:'IBM Plex Mono',monospace;padding:0;}
+
+/* ---------- Name gate (blocking first-load modal) ---------- */
+.name-gate{
+  position:fixed;inset:0;z-index:200;
+  background:rgba(25,25,26,0.88);
+  display:flex;align-items:center;justify-content:center;padding:20px;
+}
+.name-gate-card{
+  background:var(--white);border:4px solid var(--ink);
+  padding:40px 32px;max-width:420px;width:100%;text-align:center;
+}
+.name-gate-shapes{display:flex;gap:10px;justify-content:center;margin-bottom:20px;}
+.name-gate-card h2{font-size:24px;margin-bottom:10px;}
+.name-gate-card .sub{color:var(--ink-soft);font-size:15px;margin-bottom:22px;}
+.name-gate-card input{
+  font-family:'IBM Plex Sans',sans-serif;font-size:17px;padding:13px 16px;width:100%;
+  border:3px solid var(--ink);text-align:center;background:var(--cream);margin-bottom:8px;
+}
+.name-gate-error{color:var(--red);font-size:13px;min-height:18px;margin-bottom:10px;font-weight:600;}
+.name-gate-card .btn{width:100%;justify-content:center;}
+
+@media (max-width:860px){
+  .topbar{display:flex;}
+  .sidebar{position:fixed;left:-300px;top:0;z-index:40;transition:left 0.25s;box-shadow:6px 0 0 rgba(0,0,0,0.15);}
+  .sidebar.open{left:0;}
+  main{padding:28px 18px 70px;max-width:100%;}
+  .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:35;}
+  .overlay.show{display:block;}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <button class="menu-btn" onclick="toggleSidebar()">≡</button>
+  <span class="display">GERMAN A1</span>
+  <span style="width:38px"></span>
+</div>
+<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+<div class="name-gate" id="nameGate" style="display:none;"></div>
+
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main id="main"></main>
+</div>
+
+<script>
+/* ============================================================
+   DATA
+   ============================================================ */
+
+const UNITS = [
+{
+  id:1, shape:'circle', titleDe:'Hallo!', titleEn:'Greetings & introductions',
+  vocab:[
+    {de:'Hallo', en:'Hello / Hi', pron:'HAH-loh'},
+    {de:'Guten Tag', en:'Good day (formal hello)', pron:'GOO-ten tahk'},
+    {de:'Guten Morgen', en:'Good morning', pron:'GOO-ten MOR-gen'},
+    {de:'Guten Abend', en:'Good evening', pron:'GOO-ten AH-bent'},
+    {de:'Auf Wiedersehen', en:'Goodbye (formal)', pron:'owf VEE-der-zayn'},
+    {de:'Tschüss', en:'Bye (casual)', pron:'chuess'},
+    {de:'Wie heißt du?', en:'What is your name? (informal)', pron:'vee hyst doo'},
+    {de:'Ich heiße ...', en:'My name is ...', pron:'ikh HY-suh'},
+    {de:"Wie geht's?", en:"How's it going?", pron:'vee gayts'},
+    {de:'Danke, gut', en:'Thanks, good', pron:'DAHN-kuh goot'},
+    {de:'Bitte', en:'Please / You\'re welcome', pron:'BIT-tuh'},
+    {de:'Entschuldigung', en:'Excuse me / Sorry', pron:'ent-SHOOL-di-gung'}
+  ],
+  grammar:[
+    {title:'The verb "sein" (to be)', body:'<table class="gram-table"><tr><th>Pronoun</th><th>Form</th></tr><tr><td>ich</td><td>bin</td></tr><tr><td>du</td><td>bist</td></tr><tr><td>er / sie / es</td><td>ist</td></tr><tr><td>wir</td><td>sind</td></tr><tr><td>ihr</td><td>seid</td></tr><tr><td>sie / Sie</td><td>sind</td></tr></table>This is one of only two verbs you should simply memorise whole, since it does not follow the regular pattern you will meet in Unit 5.'},
+    {title:'du vs. Sie', body:'German has two words for "you". <strong>du</strong> is informal — use it with friends, family, and other students. <strong>Sie</strong> (always capitalised) is formal — use it with strangers, in shops, or with anyone older than you in a professional setting. When in doubt, start with Sie and let the other person invite you to use du.'}
+  ],
+  dialogue:[
+    {sp:'Anna',de:'Hallo! Wie heißt du?',en:'Hi! What\'s your name?'},
+    {sp:'Markus',de:'Ich heiße Markus. Und du?',en:'My name is Markus. And you?'},
+    {sp:'Anna',de:"Ich heiße Anna. Wie geht's?",en:'My name is Anna. How\'s it going?'},
+    {sp:'Markus',de:'Danke, gut. Und dir?',en:'Thanks, good. And you?'},
+    {sp:'Anna',de:'Auch gut, danke!',en:'Also good, thanks!'}
+  ],
+  quiz:[
+    {q:'How do you say "Good morning"?',opts:['Guten Tag','Guten Morgen','Guten Abend','Tschüss'],a:1,ex:'Guten Morgen is used until roughly 10–11am.'},
+    {q:'Fill the gap: Ich ___ Anna.',opts:['heiße','heißt','heißen','bin'],a:0,ex:'With "ich" the verb "heißen" takes the ending -e: ich heiße.'},
+    {q:'Which word do you use for a close friend?',opts:['Sie','du','er','wir'],a:1,ex:'du is the informal "you", used with friends and family.'},
+    {q:'Conjugate "sein" for "wir" (we):',opts:['ist','seid','sind','bin'],a:2,ex:'wir sind — just like English "we are".'},
+    {q:'"Tschüss" is used to say:',opts:['Hello','Goodbye (casual)','Please','Thank you'],a:1,ex:'Tschüss is a relaxed, everyday goodbye between people who know each other.'}
+  ]
+},
+{
+  id:2, shape:'square', titleDe:'Zahlen', titleEn:'Numbers 0–100 & age',
+  vocab:[
+    {de:'null', en:'zero', pron:'nool'},
+    {de:'eins', en:'one', pron:'eyns'},
+    {de:'zwei', en:'two', pron:'tsvy'},
+    {de:'drei', en:'three', pron:'dry'},
+    {de:'vier', en:'four', pron:'feer'},
+    {de:'fünf', en:'five', pron:'fuenf'},
+    {de:'sechs', en:'six', pron:'zex'},
+    {de:'sieben', en:'seven', pron:'ZEE-ben'},
+    {de:'acht', en:'eight', pron:'akht'},
+    {de:'neun', en:'nine', pron:'noyn'},
+    {de:'zehn', en:'ten', pron:'tsayn'},
+    {de:'zwanzig', en:'twenty', pron:'TSVAN-tsikh'},
+    {de:'dreißig', en:'thirty', pron:'DRY-sikh'},
+    {de:'hundert', en:'a hundred', pron:'HOON-dert'},
+    {de:'Wie alt bist du?', en:'How old are you?', pron:'vee alt bist doo'},
+    {de:'Ich bin ... Jahre alt', en:'I am ... years old', pron:'ikh bin ... YAH-ruh alt'}
+  ],
+  grammar:[
+    {title:'Numbers 13–19', body:'Add <span class="mono">-zehn</span> to the unit: dreizehn (13), vierzehn (14), fünfzehn (15), sechzehn (16 — note: sechs loses its "s"), siebzehn (17 — sieben loses its "en"), achtzehn (18), neunzehn (19).'},
+    {title:'Numbers 21–99: reversed order', body:'German builds compound numbers as <em>unit + und + ten</em>, written as one word: <strong>einundzwanzig</strong> (21, literally "one-and-twenty"), <strong>zweiunddreißig</strong> (32), <strong>siebenundneunzig</strong> (97). This is the reverse of English order, so it takes practice — say the unit digit first, then "und", then the tens word.'}
+  ],
+  dialogue:[
+    {sp:'Tom',de:'Wie alt bist du?',en:'How old are you?'},
+    {sp:'Lisa',de:'Ich bin dreißig Jahre alt. Und du?',en:'I am thirty years old. And you?'},
+    {sp:'Tom',de:'Ich bin siebenundzwanzig.',en:'I am twenty-seven.'},
+    {sp:'Lisa',de:'Wie ist deine Telefonnummer?',en:'What\'s your phone number?'},
+    {sp:'Tom',de:'Meine Nummer ist null-eins-fünf...',en:'My number is zero-one-five...'}
+  ],
+  quiz:[
+    {q:'What is "siebzehn"?',opts:['7','17','70','71'],a:1,ex:'siebzehn = 17. Note sieben drops "en" before -zehn.'},
+    {q:'How do you write 21 in German?',opts:['zwanzigeins','einundzwanzig','zwanzigundeins','eins-zwanzig'],a:1,ex:'Unit first, then "und", then the tens word, all as one word: einundzwanzig.'},
+    {q:'"hundert" means:',opts:['ten','fifty','a hundred','a thousand'],a:2,ex:'hundert = 100.'},
+    {q:'Translate: "Ich bin zwanzig Jahre alt."',opts:['I am twelve years old','I am twenty years old','I am two years old','I am twenty-two years old'],a:1,ex:'zwanzig = 20.'},
+    {q:'Which number is spelled correctly?',opts:['sechszehn','sechzehn','sechtzehn','sechszen'],a:1,ex:'sechzehn (16) drops the "s" from sechs.'}
+  ]
+},
+{
+  id:3, shape:'triangle', titleDe:'Meine Familie', titleEn:'Family & the articles der/die/das',
+  vocab:[
+    {de:'der Vater', en:'the father', pron:'dair FAH-ter'},
+    {de:'die Mutter', en:'the mother', pron:'dee MOO-ter'},
+    {de:'der Bruder', en:'the brother', pron:'dair BROO-der'},
+    {de:'die Schwester', en:'the sister', pron:'dee SHVES-ter'},
+    {de:'die Eltern', en:'the parents', pron:'dee EL-tern'},
+    {de:'der Sohn', en:'the son', pron:'dair zohn'},
+    {de:'die Tochter', en:'the daughter', pron:'dee TOKH-ter'},
+    {de:'die Großmutter', en:'the grandmother', pron:'dee GROHSS-moo-ter'},
+    {de:'der Großvater', en:'the grandfather', pron:'dair GROHSS-fah-ter'},
+    {de:'das Kind', en:'the child', pron:'dahs kint'},
+    {de:'der Mann', en:'the man / husband', pron:'dair man'},
+    {de:'die Frau', en:'the woman / wife', pron:'dee frow'}
+  ],
+  grammar:[
+    {title:'Three genders: der, die, das', body:'Every German noun has a grammatical gender — masculine (<strong>der</strong>), feminine (<strong>die</strong>), or neuter (<strong>das</strong>). It rarely matches biological sex (das Kind is neuter even though a child has a sex) and there is no foolproof rule, so the best strategy is to learn each noun together with its article from day one — treat "der Vater" as one word to memorise, not "Vater" plus a rule.'},
+    {title:'Plurals are irregular', body:'All plural nouns take <strong>die</strong>, regardless of original gender, but the noun itself changes unpredictably: der Bruder → die Brüder, das Kind → die Kinder, die Mutter → die Mütter, die Tochter → die Töchter. Learn plurals as you meet them.'},
+    {title:'Possessives: mein / dein', body:'"My" and "your" (informal) agree with the gender of the noun that follows, the same way "ein/eine/ein" do: mein Vater, meine Mutter, mein Kind. dein Vater, deine Mutter, dein Kind.'}
+  ],
+  dialogue:[
+    {sp:'Sara',de:'Das ist meine Familie. Das ist mein Vater.',en:'This is my family. This is my father.'},
+    {sp:'Ben',de:'Und wer ist das?',en:'And who is that?'},
+    {sp:'Sara',de:'Das ist meine Schwester. Sie heißt Lea.',en:'That\'s my sister. Her name is Lea.'},
+    {sp:'Ben',de:'Hast du Geschwister?',en:'Do you have siblings?'},
+    {sp:'Sara',de:'Ja, einen Bruder und eine Schwester.',en:'Yes, a brother and a sister.'}
+  ],
+  quiz:[
+    {q:'Which article goes with "Mutter"?',opts:['der','die','das','den'],a:1,ex:'die Mutter (feminine).'},
+    {q:'What is the plural of "das Kind"?',opts:['die Kinder','die Kinds','die Kinden','das Kinder'],a:0,ex:'das Kind → die Kinder.'},
+    {q:'"der Großvater" means:',opts:['the grandmother','the uncle','the grandfather','the father'],a:2,ex:'Groß- (big) + Vater (father) = grandfather.'},
+    {q:'Choose the correct possessive: ___ Bruder (my brother)',opts:['mein','meine','meinen','mir'],a:0,ex:'Bruder is masculine, so it takes "mein" (no ending).'},
+    {q:'"die Eltern" means:',opts:['the children','the parents','the elders','the family'],a:1,ex:'die Eltern = the parents, always plural.'}
+  ]
+},
+{
+  id:4, shape:'circle', titleDe:'Ich habe ...', titleEn:'haben & the accusative articles',
+  vocab:[
+    {de:'der Hund', en:'the dog', pron:'dair hoont'},
+    {de:'die Katze', en:'the cat', pron:'dee KAHT-suh'},
+    {de:'das Auto', en:'the car', pron:'dahs OW-toh'},
+    {de:'das Buch', en:'the book', pron:'dahs bookh'},
+    {de:'die Tasche', en:'the bag', pron:'dee TAH-shuh'},
+    {de:'der Schlüssel', en:'the key', pron:'dair SHLUE-sel'},
+    {de:'das Handy', en:'the mobile phone', pron:'dahs HEN-dee'},
+    {de:'der Computer', en:'the computer', pron:'dair kom-PYOO-ter'},
+    {de:'die Uhr', en:'the clock / watch', pron:'dee oor'},
+    {de:'Ich habe ...', en:'I have ...', pron:'ikh HAH-buh'}
+  ],
+  grammar:[
+    {title:'The verb "haben" (to have)', body:'<table class="gram-table"><tr><th>Pronoun</th><th>Form</th></tr><tr><td>ich</td><td>habe</td></tr><tr><td>du</td><td>hast</td></tr><tr><td>er / sie / es</td><td>hat</td></tr><tr><td>wir</td><td>haben</td></tr><tr><td>ihr</td><td>habt</td></tr><tr><td>sie / Sie</td><td>haben</td></tr></table>The second verb worth memorising whole.'},
+    {title:'The accusative: "einen" for direct objects', body:'When the thing you have is masculine and indefinite, "ein" changes to <strong>einen</strong>. Feminine and neuter stay the same as nominative. Ich habe <strong>einen</strong> Hund. Ich habe <strong>eine</strong> Katze. Ich habe <strong>ein</strong> Auto. You will meet the full case system gradually — for now, just learn this one change.'}
+  ],
+  dialogue:[
+    {sp:'Jonas',de:'Was hast du in der Tasche?',en:'What do you have in the bag?'},
+    {sp:'Mia',de:'Ich habe ein Buch und einen Schlüssel.',en:'I have a book and a key.'},
+    {sp:'Jonas',de:'Hast du auch ein Handy?',en:'Do you also have a mobile phone?'},
+    {sp:'Mia',de:'Ja, natürlich!',en:'Yes, of course!'}
+  ],
+  quiz:[
+    {q:'Conjugate "haben" for "du":',opts:['habe','hast','hat','habt'],a:1,ex:'du hast.'},
+    {q:'Complete: Ich habe ___ Hund. (masculine, accusative)',opts:['ein','eine','einen','der'],a:2,ex:'Masculine nouns take "einen" as a direct object.'},
+    {q:'Complete: Ich habe ___ Katze. (feminine)',opts:['ein','eine','einen','die'],a:1,ex:'Feminine stays "eine" in the accusative.'},
+    {q:'"das Handy" means:',opts:['the hand','the mobile phone','the watch','the key'],a:1,ex:'das Handy is the everyday German word for mobile phone.'},
+    {q:'Which is correct for "we have"?',opts:['wir habt','wir hat','wir haben','wir habe'],a:2,ex:'wir haben.'}
+  ]
+},
+{
+  id:5, shape:'square', titleDe:'Was machst du?', titleEn:'Regular verbs & daily activities',
+  vocab:[
+    {de:'lernen', en:'to learn', pron:'LAIR-nen'},
+    {de:'arbeiten', en:'to work', pron:'AR-by-ten'},
+    {de:'wohnen', en:'to live (reside)', pron:'VOH-nen'},
+    {de:'spielen', en:'to play', pron:'SHPEE-len'},
+    {de:'kochen', en:'to cook', pron:'KOKH-en'},
+    {de:'lesen', en:'to read', pron:'LAY-zen'},
+    {de:'trinken', en:'to drink', pron:'TRIN-ken'},
+    {de:'essen', en:'to eat', pron:'ES-sen'},
+    {de:'schlafen', en:'to sleep', pron:'SHLAH-fen'},
+    {de:'kommen', en:'to come', pron:'KOM-men'}
+  ],
+  grammar:[
+    {title:'The regular pattern', body:'Take the stem (the verb minus -en) and add these endings — shown here with <em>lernen</em>: <table class="gram-table"><tr><th>Pronoun</th><th>Ending</th><th>Example</th></tr><tr><td>ich</td><td>-e</td><td>lerne</td></tr><tr><td>du</td><td>-st</td><td>lernst</td></tr><tr><td>er/sie/es</td><td>-t</td><td>lernt</td></tr><tr><td>wir</td><td>-en</td><td>lernen</td></tr><tr><td>ihr</td><td>-t</td><td>lernt</td></tr><tr><td>sie/Sie</td><td>-en</td><td>lernen</td></tr></table>Nearly every German verb you meet follows this pattern.'},
+    {title:'A few verbs change their vowel', body:'A handful of common verbs shift their stem vowel only in the du- and er/sie/es- forms: essen → du <strong>isst</strong>, er <strong>isst</strong>; lesen → du <strong>liest</strong>, er <strong>liest</strong>. Everything else stays regular.'},
+    {title:'Word order: verb in position 2', body:'In a statement, the conjugated verb is always the second idea, even if you start with something other than "ich": <strong>Heute</strong> arbeite ich. <strong>Jeden Tag</strong> trinkt sie Kaffee.'}
+  ],
+  dialogue:[
+    {sp:'Noah',de:'Was machst du heute?',en:'What are you doing today?'},
+    {sp:'Emma',de:'Ich arbeite, und am Abend lese ich.',en:'I work, and in the evening I read.'},
+    {sp:'Noah',de:'Isst du um sieben?',en:'Do you eat at seven?'},
+    {sp:'Emma',de:'Ja, und dann schlafe ich früh.',en:'Yes, and then I sleep early.'}
+  ],
+  quiz:[
+    {q:'Conjugate "spielen" for "wir":',opts:['spiele','spielst','spielt','spielen'],a:3,ex:'wir spielen — the -en ending matches wir, sie, and Sie.'},
+    {q:'Correct form of "essen" for "du":',opts:['esst','isst','esse','essst'],a:1,ex:'essen vowel-shifts: du isst.'},
+    {q:'Which word order is correct?',opts:['Heute ich arbeite.','Heute arbeite ich.','Ich heute arbeite.','Arbeite heute ich.'],a:1,ex:'The verb stays in position 2: Heute arbeite ich.'},
+    {q:'"wohnen" means:',opts:['to work','to live (reside)','to play','to sleep'],a:1,ex:'wohnen = to live/reside somewhere (not "to be alive" — that\'s leben).'},
+    {q:'Correct form of "lesen" for "er":',opts:['lest','liest','lesst','list'],a:1,ex:'lesen vowel-shifts: er liest.'}
+  ]
+},
+{
+  id:6, shape:'triangle', titleDe:'Wie spät ist es?', titleEn:'Time, days & months',
+  vocab:[
+    {de:'Montag', en:'Monday', pron:'MOHN-tahk'},
+    {de:'Dienstag', en:'Tuesday', pron:'DEENS-tahk'},
+    {de:'Mittwoch', en:'Wednesday', pron:'MIT-vokh'},
+    {de:'Donnerstag', en:'Thursday', pron:'DON-ners-tahk'},
+    {de:'Freitag', en:'Friday', pron:'FRY-tahk'},
+    {de:'Samstag', en:'Saturday', pron:'ZAMS-tahk'},
+    {de:'Sonntag', en:'Sunday', pron:'ZON-tahk'},
+    {de:'die Woche', en:'the week', pron:'dee VO-khuh'},
+    {de:'der Monat', en:'the month', pron:'dair MOH-nat'},
+    {de:'das Jahr', en:'the year', pron:'dahs yahr'},
+    {de:'heute', en:'today', pron:'HOY-tuh'},
+    {de:'morgen', en:'tomorrow', pron:'MOR-gen'},
+    {de:'gestern', en:'yesterday', pron:'GES-tern'},
+    {de:'Wie spät ist es?', en:'What time is it?', pron:'vee shpayt ist es'}
+  ],
+  grammar:[
+    {title:'Telling the time, the simple way', body:'For an exact, formal hour, just say "Es ist" + the number + "Uhr": Es ist <strong>vierzehn Uhr</strong> (it\'s 14:00 / 2pm). This 24-hour style is extremely common in Germany, even in casual speech.'},
+    {title:'"halb" is a trap for English speakers', body:'<strong>halb drei</strong> does not mean "half past two" the way you might guess — it means <em>halfway to three</em>, i.e. 2:30. Likewise Viertel nach drei = 3:15 (quarter past three) and Viertel vor drei = 2:45 (quarter to three). Read halb as "on the way to", not "past".'},
+    {title:'Months', body:'Januar, Februar, März, April, Mai, Juni, Juli, August, September, Oktober, November, Dezember. Used with "im": im Januar (in January).'}
+  ],
+  dialogue:[
+    {sp:'Paul',de:'Wie spät ist es?',en:'What time is it?'},
+    {sp:'Nina',de:'Es ist halb drei.',en:'It\'s half past two (2:30).'},
+    {sp:'Paul',de:'Und wann kommst du morgen?',en:'And when are you coming tomorrow?'},
+    {sp:'Nina',de:'Am Montag, um neun Uhr.',en:'On Monday, at nine o\'clock.'}
+  ],
+  quiz:[
+    {q:'"halb drei" means:',opts:['3:30','2:30','3:15','2:45'],a:1,ex:'halb drei = halfway to three = 2:30.'},
+    {q:'Which day comes after "Mittwoch"?',opts:['Dienstag','Freitag','Donnerstag','Samstag'],a:2,ex:'Montag, Dienstag, Mittwoch, Donnerstag...'},
+    {q:'"gestern" means:',opts:['today','tomorrow','yesterday','this week'],a:2,ex:'gestern = yesterday.'},
+    {q:'"Viertel vor drei" means:',opts:['3:15','2:45','3:45','2:15'],a:1,ex:'Viertel vor drei = quarter to three = 2:45.'},
+    {q:'"der Monat" means:',opts:['the week','the year','the day','the month'],a:3,ex:'der Monat = the month.'}
+  ]
+},
+{
+  id:7, shape:'circle', titleDe:'Ich möchte ...', titleEn:'Modal verbs, food & ordering',
+  vocab:[
+    {de:'das Brot', en:'bread', pron:'dahs broht'},
+    {de:'der Kaffee', en:'coffee', pron:'dair ka-FAY'},
+    {de:'der Tee', en:'tea', pron:'dair tay'},
+    {de:'das Wasser', en:'water', pron:'dahs VAH-ser'},
+    {de:'der Saft', en:'juice', pron:'dair zaft'},
+    {de:'das Bier', en:'beer', pron:'dahs beer'},
+    {de:'der Apfel', en:'the apple', pron:'dair AP-fel'},
+    {de:'die Suppe', en:'the soup', pron:'dee ZOO-puh'},
+    {de:'das Brötchen', en:'the bread roll', pron:'dahs BROET-khen'},
+    {de:'die Rechnung', en:'the bill', pron:'dee REKH-nung'},
+    {de:'Ich möchte ...', en:'I would like ...', pron:'ikh MOEKH-tuh'},
+    {de:'Das schmeckt gut', en:'That tastes good', pron:'dahs shmekt goot'}
+  ],
+  grammar:[
+    {title:'Modal verbs: möchten, können, müssen', body:'<table class="gram-table"><tr><th>Pronoun</th><th>möchten</th><th>können</th><th>müssen</th></tr><tr><td>ich</td><td>möchte</td><td>kann</td><td>muss</td></tr><tr><td>du</td><td>möchtest</td><td>kannst</td><td>musst</td></tr><tr><td>er/sie/es</td><td>möchte</td><td>kann</td><td>muss</td></tr><tr><td>wir</td><td>möchten</td><td>können</td><td>müssen</td></tr><tr><td>ihr</td><td>möchtet</td><td>könnt</td><td>müsst</td></tr><tr><td>sie/Sie</td><td>möchten</td><td>können</td><td>müssen</td></tr></table>'},
+    {title:'The infinitive goes to the very end', body:'When a modal verb is in the sentence, any second verb stays in its plain infinitive form and is pushed to the end: Ich <strong>möchte</strong> einen Kaffee <strong>trinken</strong>. Er <strong>kann</strong> gut Deutsch <strong>sprechen</strong>.'}
+  ],
+  dialogue:[
+    {sp:'Kellner',de:'Was möchten Sie trinken?',en:'What would you like to drink?'},
+    {sp:'Gast',de:'Ich möchte einen Kaffee, bitte.',en:'I would like a coffee, please.'},
+    {sp:'Kellner',de:'Und etwas zu essen?',en:'And something to eat?'},
+    {sp:'Gast',de:'Ein Brötchen, bitte. Und die Rechnung, bitte.',en:'A bread roll, please. And the bill, please.'}
+  ],
+  quiz:[
+    {q:'Conjugate "möchten" for "ich":',opts:['möchte','möchtest','möchten','möcht'],a:0,ex:'ich möchte.'},
+    {q:'Where does the infinitive go in "Ich möchte einen Kaffee trinken"?',opts:['Right after ich','Right after möchte','At the very end','It is not needed'],a:2,ex:'trinken is pushed to the very end of the sentence.'},
+    {q:'"die Rechnung" means:',opts:['the menu','the bill','the table','the waiter'],a:1,ex:'die Rechnung = the bill.'},
+    {q:'Conjugate "müssen" for "du":',opts:['muss','musst','müsst','müssen'],a:1,ex:'du musst.'},
+    {q:'"das Brötchen" means:',opts:['the bread roll','the loaf of bread','the butter','the breakfast'],a:0,ex:'das Brötchen is a small bread roll, very common at breakfast.'}
+  ]
+},
+{
+  id:8, shape:'square', titleDe:'Wo ist ...?', titleEn:'Around town & asking for directions',
+  vocab:[
+    {de:'der Bahnhof', en:'the train station', pron:'dair BAHN-hohf'},
+    {de:'die Bank', en:'the bank', pron:'dee bank'},
+    {de:'das Restaurant', en:'the restaurant', pron:'dahs res-toh-RAHNG'},
+    {de:'die Apotheke', en:'the pharmacy', pron:'dee ah-poh-TAY-kuh'},
+    {de:'der Supermarkt', en:'the supermarket', pron:'dair ZOO-per-markt'},
+    {de:'die Straße', en:'the street', pron:'dee SHTRAH-suh'},
+    {de:'links', en:'left', pron:'links'},
+    {de:'rechts', en:'right', pron:'rekhts'},
+    {de:'geradeaus', en:'straight ahead', pron:'guh-RAH-duh-ows'},
+    {de:'neben', en:'next to', pron:'NAY-ben'},
+    {de:'zwischen', en:'between', pron:'TSVI-shen'},
+    {de:'Wo ist ...?', en:'Where is ...?', pron:'voh ist'}
+  ],
+  grammar:[
+    {title:'Place words as fixed chunks', body:'In der Stadt (in the town), neben der Bank (next to the bank), zwischen der Post und der Bank (between the post office and the bank) — these little words combine with "the" in patterns that change by case. The full system arrives at A2; for now, just learn these as fixed phrases and focus on recognising and using them.'},
+    {title:'Giving directions politely', body:'Use the imperative with "Sie" by putting the verb first: <strong>Gehen</strong> Sie geradeaus, dann <strong>links</strong>. <strong>Nehmen</strong> Sie die zweite Straße rechts.'}
+  ],
+  dialogue:[
+    {sp:'Tourist',de:'Entschuldigung, wo ist der Bahnhof?',en:'Excuse me, where is the train station?'},
+    {sp:'Passantin',de:'Gehen Sie geradeaus, dann links.',en:'Go straight ahead, then left.'},
+    {sp:'Tourist',de:'Ist die Apotheke in der Nähe?',en:'Is the pharmacy nearby?'},
+    {sp:'Passantin',de:'Ja, sie ist neben der Bank.',en:'Yes, it\'s next to the bank.'}
+  ],
+  quiz:[
+    {q:'"geradeaus" means:',opts:['left','right','straight ahead','between'],a:2,ex:'geradeaus = straight ahead.'},
+    {q:'"die Apotheke" is:',opts:['the bakery','the pharmacy','the bank','the station'],a:1,ex:'die Apotheke = the pharmacy.'},
+    {q:'Which word means "between"?',opts:['neben','zwischen','rechts','links'],a:1,ex:'zwischen = between.'},
+    {q:'How do you politely ask where the bank is?',opts:['Wo ist die Bank?','Bank wo ist?','Ist Bank wo?','Wo die Bank ist?'],a:0,ex:'Wo ist die Bank? — question word first, then verb.'},
+    {q:'"neben" means:',opts:['next to','far from','behind','inside'],a:0,ex:'neben = next to / beside.'}
+  ]
+},
+{
+  id:9, shape:'triangle', titleDe:'Wetter & Farben', titleEn:'Weather, colours & describing things',
+  vocab:[
+    {de:'rot', en:'red', pron:'roht'},
+    {de:'blau', en:'blue', pron:'blow'},
+    {de:'gelb', en:'yellow', pron:'gelp'},
+    {de:'grün', en:'green', pron:'gruen'},
+    {de:'schwarz', en:'black', pron:'shvarts'},
+    {de:'weiß', en:'white', pron:'vyss'},
+    {de:'braun', en:'brown', pron:'brown'},
+    {de:'orange', en:'orange', pron:'oh-RAHNZH'},
+    {de:'die Sonne', en:'the sun', pron:'dee ZON-nuh'},
+    {de:'der Regen', en:'the rain', pron:'dair RAY-gen'},
+    {de:'sonnig', en:'sunny', pron:'ZON-nikh'},
+    {de:'kalt', en:'cold', pron:'kalt'},
+    {de:'warm', en:'warm', pron:'varm'},
+    {de:'Wie ist das Wetter?', en:'What\'s the weather like?', pron:'vee ist dahs VET-ter'}
+  ],
+  grammar:[
+    {title:'Adjectives after the noun need no ending', body:'When a colour or adjective describes the subject through "sein", it stays in its plain form: Das Auto ist <strong>rot</strong>. Der Apfel ist <strong>grün</strong>. This is the simplest, safest pattern to use at A1.'},
+    {title:'Adjectives before the noun (a preview)', body:'When the adjective sits directly in front of the noun, it takes an ending that agrees with gender and case: der <strong>rote</strong> Apfel (the red apple). You\'ll practise this fully at A2 — for now, just recognise it when you see it.'}
+  ],
+  dialogue:[
+    {sp:'Lina',de:'Wie ist das Wetter heute?',en:'What\'s the weather like today?'},
+    {sp:'Felix',de:'Es ist sonnig und warm.',en:'It\'s sunny and warm.'},
+    {sp:'Lina',de:'Schön! Welche Farbe hat dein Auto?',en:'Nice! What colour is your car?'},
+    {sp:'Felix',de:'Mein Auto ist blau.',en:'My car is blue.'}
+  ],
+  quiz:[
+    {q:'"sonnig" means:',opts:['rainy','cold','sunny','windy'],a:2,ex:'sonnig = sunny.'},
+    {q:'Translate: "Das Auto ist rot."',opts:['The car is blue','The car is red','The red car','A red car'],a:1,ex:'Das Auto ist rot = The car is red.'},
+    {q:'Which is "green"?',opts:['gelb','grün','grau','braun'],a:1,ex:'grün = green.'},
+    {q:'Complete: "Der Apfel ist ___" (no ending needed here)',opts:['rote','roter','rot','rotes'],a:2,ex:'After "sein", adjectives stay in their plain form: rot.'},
+    {q:'"der Regen" means:',opts:['the sun','the wind','the snow','the rain'],a:3,ex:'der Regen = the rain.'}
+  ]
+},
+{
+  id:10, shape:'circle', titleDe:'Hobbys & Freizeit', titleEn:'Hobbies, free time & connectors',
+  vocab:[
+    {de:'Fußball spielen', en:'to play football', pron:'FOOSS-bal SHPEE-len'},
+    {de:'schwimmen', en:'to swim', pron:'SHVIM-men'},
+    {de:'Musik hören', en:'to listen to music', pron:'moo-ZEEK HOE-ren'},
+    {de:'fotografieren', en:'to photograph', pron:'foh-toh-grah-FEE-ren'},
+    {de:'tanzen', en:'to dance', pron:'TAN-tsen'},
+    {de:'reisen', en:'to travel', pron:'RY-zen'},
+    {de:'malen', en:'to paint', pron:'MAH-len'},
+    {de:'wandern', en:'to hike', pron:'VAN-dern'},
+    {de:'das Hobby', en:'the hobby', pron:'dahs HOH-bee'},
+    {de:'und', en:'and', pron:'oont'},
+    {de:'aber', en:'but', pron:'AH-ber'},
+    {de:'oder', en:'or', pron:'OH-der'},
+    {de:'weil', en:'because (verb to the end)', pron:'vyl'},
+    {de:'denn', en:'because (normal order)', pron:'den'}
+  ],
+  grammar:[
+    {title:'"weil" sends the verb to the end', body:'weil is a subordinating connector — everything after it gets reordered so the conjugated verb sits at the very end of its clause: Ich bleibe zu Hause, weil es <strong>regnet</strong>. Compare normal order: Ich bleibe zu Hause, denn es regnet <strong>ist</strong> — wait, simply: "denn es regnet" (verb stays in position 2).'},
+    {title:'"denn" vs. "weil": same meaning, different word order', body:'Both mean "because", but denn is coordinating (normal word order continues) while weil is subordinating (verb moves to the end): <strong>Ich bleibe zu Hause, denn es regnet.</strong> (regnet stays in position 2 of its own clause) vs. <strong>Ich bleibe zu Hause, weil es regnet.</strong> (regnet moves to the end). Many learners default to weil since it\'s taught first — both are correct and commonly used.'}
+  ],
+  dialogue:[
+    {sp:'Olli',de:'Was sind deine Hobbys?',en:'What are your hobbies?'},
+    {sp:'Petra',de:'Ich fotografiere und ich wandere gern.',en:'I photograph and I like to hike.'},
+    {sp:'Olli',de:'Schwimmst du auch?',en:'Do you also swim?'},
+    {sp:'Petra',de:'Nein, aber ich tanze gern.',en:'No, but I like to dance.'},
+    {sp:'Olli',de:'Ich bleibe heute zu Hause, weil ich müde bin.',en:'I\'m staying home today because I\'m tired.'}
+  ],
+  quiz:[
+    {q:'"fotografieren" means:',opts:['to paint','to photograph','to travel','to dance'],a:1,ex:'fotografieren = to photograph.'},
+    {q:'Where does the verb go after "weil"?',opts:['Right after weil','In position 2 as usual','At the very end of the clause','It disappears'],a:2,ex:'weil pushes the conjugated verb to the end: ..., weil es regnet.'},
+    {q:'Which connector keeps normal word order?',opts:['weil','denn','und (before a clause with weil-style verb movement)','none of these'],a:1,ex:'denn is coordinating — word order stays normal.'},
+    {q:'"wandern" means:',opts:['to swim','to hike','to wander aimlessly','to run'],a:1,ex:'wandern = to hike (often in the mountains or countryside).'},
+    {q:'"oder" means:',opts:['and','but','or','because'],a:2,ex:'oder = or.'}
+  ]
+}
+];
+
+const PRON_SECTIONS = [
+{title:'Short & long vowels', rows:[
+  {combo:'a (short)', sound:'like "u" in English "cup"', ex:'Mann'},
+  {combo:'a (long)', sound:'like "a" in "father"', ex:'Tag'},
+  {combo:'e (short)', sound:'like "e" in "bed"', ex:'Bett'},
+  {combo:'e (long)', sound:'a pure "ay" sound, no glide', ex:'Tee'},
+  {combo:'i (short)', sound:'like "i" in "bit"', ex:'ist'},
+  {combo:'ie (long i)', sound:'like "ee" in "see"', ex:'Sie'},
+  {combo:'o (short)', sound:'like "o" in British "pot"', ex:'Sonne'},
+  {combo:'o (long)', sound:'like "o" in "go"', ex:'rot'},
+  {combo:'u (short)', sound:'like "u" in "put"', ex:'und'},
+  {combo:'u (long)', sound:'like "oo" in "moon"', ex:'gut'}
+]},
+{title:'Umlauts: ä, ö, ü', rows:[
+  {combo:'ä', sound:'like "e" in "bed" (short) or "ai" in "fair" (long)', ex:'Mädchen'},
+  {combo:'ö', sound:'round your lips for "o" while saying "e" — close to French "eu"', ex:'schön'},
+  {combo:'ü', sound:'round your lips for "oo" while saying "ee" — close to French "u"', ex:'müde'}
+]},
+{title:'Diphthongs', rows:[
+  {combo:'ei / ai', sound:'like "eye"', ex:'Wein'},
+  {combo:'au', sound:'like "ow" in "how"', ex:'Haus'},
+  {combo:'eu / äu', sound:'like "oy" in "boy"', ex:'neu, Häuser'}
+]},
+{title:'Special consonants', rows:[
+  {combo:'ch (after a, o, u — "ach-Laut")', sound:'a soft rasp at the back of the throat, like gently clearing it', ex:'Buch, Nacht'},
+  {combo:'ch (after e, i — "ich-Laut")', sound:'a quiet hiss with the tongue near the roof of the mouth', ex:'ich, nicht'},
+  {combo:'sch', sound:'like English "sh"', ex:'Schule'},
+  {combo:'sp / st (word-initial)', sound:'pronounced "shp" / "sht"', ex:'sprechen, Stadt'},
+  {combo:'z', sound:'always like "ts"', ex:'Zeit'},
+  {combo:'v', sound:'usually like English "f"', ex:'Vater'},
+  {combo:'w', sound:'like English "v"', ex:'Wasser'},
+  {combo:'j', sound:'like English "y"', ex:'ja'},
+  {combo:'r', sound:'a gentle gargle at the back of the throat (a rolled r is fine for learners)', ex:'rot'},
+  {combo:'ß (Eszett)', sound:'the same sharp "s" sound as "ss"', ex:'Straße'},
+  {combo:'final -e', sound:'a quick neutral "uh" (schwa) — never silent', ex:'bitte'}
+]},
+{title:'Word stress', rows:[
+  {combo:'General rule', sound:'most German words stress the first syllable', ex:'TRINKen, ARbeiten'},
+  {combo:'Compound words', sound:'stress falls on the first part of the compound', ex:'BAHNhof'},
+  {combo:'Loanwords', sound:'often keep the stress of the original language', ex:'Compu-TER, Hote-LL'}
+]}
+];
+
+const GRAMMAR_REF = [
+{title:'Personal pronouns & sein / haben', html:'<table class="gram-table"><tr><th>Pronoun</th><th>sein</th><th>haben</th></tr><tr><td>ich</td><td>bin</td><td>habe</td></tr><tr><td>du</td><td>bist</td><td>hast</td></tr><tr><td>er / sie / es</td><td>ist</td><td>hat</td></tr><tr><td>wir</td><td>sind</td><td>haben</td></tr><tr><td>ihr</td><td>seid</td><td>habt</td></tr><tr><td>sie / Sie</td><td>sind</td><td>haben</td></tr></table>'},
+{title:'Regular verbs (pattern using "lernen")', html:'<table class="gram-table"><tr><th>Pronoun</th><th>Ending</th><th>Example</th></tr><tr><td>ich</td><td>-e</td><td>lerne</td></tr><tr><td>du</td><td>-st</td><td>lernst</td></tr><tr><td>er / sie / es</td><td>-t</td><td>lernt</td></tr><tr><td>wir</td><td>-en</td><td>lernen</td></tr><tr><td>ihr</td><td>-t</td><td>lernt</td></tr><tr><td>sie / Sie</td><td>-en</td><td>lernen</td></tr></table><p style="margin-top:10px;font-size:14px;">A few common verbs shift their stem vowel in du/er: essen → du <strong>isst</strong>; lesen → du <strong>liest</strong>.</p>'},
+{title:'Modal verbs', html:'<table class="gram-table"><tr><th>Pronoun</th><th>möchten</th><th>können</th><th>müssen</th></tr><tr><td>ich</td><td>möchte</td><td>kann</td><td>muss</td></tr><tr><td>du</td><td>möchtest</td><td>kannst</td><td>musst</td></tr><tr><td>er / sie / es</td><td>möchte</td><td>kann</td><td>muss</td></tr><tr><td>wir</td><td>möchten</td><td>können</td><td>müssen</td></tr><tr><td>ihr</td><td>möchtet</td><td>könnt</td><td>müsst</td></tr><tr><td>sie / Sie</td><td>möchten</td><td>können</td><td>müssen</td></tr></table><p style="margin-top:10px;font-size:14px;">Any second verb stays as a plain infinitive and goes to the very end: Ich möchte einen Kaffee <strong>trinken</strong>.</p>'},
+{title:'Articles: nominative & accusative', html:'<table class="gram-table"><tr><th></th><th>masc.</th><th>fem.</th><th>neut.</th><th>plural</th></tr><tr><td>nominative (definite)</td><td>der</td><td>die</td><td>das</td><td>die</td></tr><tr><td>nominative (indefinite)</td><td>ein</td><td>eine</td><td>ein</td><td>—</td></tr><tr><td>accusative (definite)</td><td>den</td><td>die</td><td>das</td><td>die</td></tr><tr><td>accusative (indefinite)</td><td>einen</td><td>eine</td><td>ein</td><td>—</td></tr></table><p style="margin-top:10px;font-size:14px;">Only masculine changes between nominative and accusative. The full case system (including dative and genitive) arrives at A2.</p>'},
+{title:'Question words', html:'<table class="gram-table"><tr><th>German</th><th>English</th></tr><tr><td>wer</td><td>who</td></tr><tr><td>was</td><td>what</td></tr><tr><td>wann</td><td>when</td></tr><tr><td>wo</td><td>where</td></tr><tr><td>warum</td><td>why</td></tr><tr><td>wie</td><td>how</td></tr><tr><td>welche / welcher / welches</td><td>which</td></tr></table>'},
+{title:'Numbers 0–100', html:'<p style="font-size:14px;">0 null · 1 eins · 2 zwei · 3 drei · 4 vier · 5 fünf · 6 sechs · 7 sieben · 8 acht · 9 neun · 10 zehn · 11 elf · 12 zwölf · 13 dreizehn · 14 vierzehn · 15 fünfzehn · 16 sechzehn · 17 siebzehn · 18 achtzehn · 19 neunzehn · 20 zwanzig · 30 dreißig · 40 vierzig · 50 fünfzig · 60 sechzig · 70 siebzig · 80 achtzig · 90 neunzig · 100 hundert</p><p style="margin-top:10px;font-size:14px;">21–99 follow the pattern <em>unit + und + ten</em>, as one word: einundzwanzig (21), siebenundneunzig (97).</p>'},
+{title:'Days & months', html:'<p style="font-size:14px;"><strong>Days:</strong> Montag, Dienstag, Mittwoch, Donnerstag, Freitag, Samstag, Sonntag</p><p style="margin-top:8px;font-size:14px;"><strong>Months:</strong> Januar, Februar, März, April, Mai, Juni, Juli, August, September, Oktober, November, Dezember</p>'},
+{title:'weil vs. denn (because)', html:'<p style="font-size:14px;">Both mean "because" but behave differently: <strong>weil</strong> is subordinating — the verb moves to the end of its clause: Ich bleibe zu Hause, weil es <strong>regnet</strong>. <strong>denn</strong> is coordinating — normal word order continues: Ich bleibe zu Hause, denn es <strong>regnet</strong> ist (verb stays in position 2).</p>'}
+];
+
+/* ============================================================
+   STATE & STORAGE
+   ============================================================ */
+const BOX_INTERVALS_DAYS = [0,1,3,7,21,45]; // index = box level
+
+let state = { view:'dashboard', unitId:null, quizIndex:0, quizScore:0, quizAnswered:false, quizSelected:null, flashQueue:[], flashPos:0, flashFlipped:false, flashPracticeMode:false, typingQueue:[], typingPos:0, typingScore:0, typingStreak:0, typingBestStreakSession:0, typingMistakes:[], typingAnswered:false, typingLastCorrect:false, typingStartTime:0 };
+
+let progress = { completedUnits:[], cards:{}, typing:{ totalCorrect:0, totalAttempts:0, bestStreak:0 }, userName:'' };
+
+function defaultProgress(){ return { completedUnits:[], cards:{}, typing:{ totalCorrect:0, totalAttempts:0, bestStreak:0 }, userName:'' }; }
+
+function normalizeProgress(p){
+  if(!p.completedUnits) p.completedUnits = [];
+  if(!p.cards) p.cards = {};
+  if(!p.typing) p.typing = { totalCorrect:0, totalAttempts:0, bestStreak:0 };
+  if(typeof p.userName !== 'string') p.userName = '';
+  return p;
+}
+
+async function loadProgress(){
+  try{
+    const r = await window.storage.get('progress', false);
+    if(r && r.value){ progress = normalizeProgress(JSON.parse(r.value)); }
+    else { progress = defaultProgress(); }
+  }catch(e){
+    progress = defaultProgress();
+  }
+}
+
+async function saveProgress(){
+  try{
+    await window.storage.set('progress', JSON.stringify(progress), false);
+  }catch(e){ console.error('Could not save progress', e); }
+}
+
+async function resetProgress(){
+  if(!confirm('Are you sure you want to delete all progress? This clears all completed units, flashcard memory, and your saved name. This cannot be undone.')) return;
+  progress = defaultProgress();
+  await saveProgress();
+  if(!progress.userName){ showNameGate(); } else { render(); }
+}
+
+function showNameGate(){
+  const gate = document.getElementById('nameGate');
+  gate.style.display = 'flex';
+  gate.innerHTML =
+    '<div class="name-gate-card">'+
+      '<div class="name-gate-shapes">'+shapeEl('circle','lg')+shapeEl('square','lg')+shapeEl('triangle','lg')+'</div>'+
+      '<h2>Welcome!</h2>'+
+      '<p class="sub">Before you start: what should we call you?</p>'+
+      '<input id="nameGateInput" maxlength="40" autocomplete="off" placeholder="Your name" onkeydown="if(event.key===\'Enter\')submitNameGate()">'+
+      '<div class="name-gate-error" id="nameGateError"></div>'+
+      '<button class="btn btn-primary" onclick="submitNameGate()">Let\'s go</button>'+
+    '</div>';
+  document.getElementById('nameGateInput').focus();
+}
+
+async function submitNameGate(){
+  const input = document.getElementById('nameGateInput');
+  const val = input.value.trim();
+  if(!val){
+    document.getElementById('nameGateError').textContent = 'Please enter a name to continue.';
+    input.focus();
+    return;
+  }
+  progress.userName = val.slice(0,40);
+  await saveProgress();
+  const gate = document.getElementById('nameGate');
+  gate.style.display = 'none';
+  gate.innerHTML = '';
+  render();
+}
+
+function allVocab(){
+  let list = [];
+  UNITS.forEach(u=>{
+    u.vocab.forEach((v,i)=>{ list.push({ id:u.id+'-'+i, unitId:u.id, de:v.de, en:v.en, pron:v.pron }); });
+  });
+  return list;
+}
+
+function cardState(id){
+  return progress.cards[id] || { box:0, due:0 };
+}
+
+function isDue(id){
+  const c = cardState(id);
+  return c.due <= Date.now();
+}
+
+function normalizeDe(s){
+  return String(s).trim().toLowerCase()
+    .replace(/\.\.\./g,'')
+    .replace(/ß/g,'ss')
+    .replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue')
+    .replace(/[.,!?']/g,'')
+    .replace(/\s+/g,' ')
+    .trim();
+}
+
+function shuffleArray(arr){
+  for(let i=arr.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]]; }
+  return arr;
+}
+
+function levelInfo(totalCorrect){
+  let level=1, cumulative=0, needed=12;
+  while(totalCorrect >= cumulative+needed){
+    cumulative += needed;
+    level++;
+    needed = 12 + (level-1)*6;
+  }
+  return { level, into:totalCorrect-cumulative, size:needed };
+}
+
+function escapeHtml(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+function displayName(){
+  return escapeHtml(progress.userName || 'there');
+}
+
+/* ============================================================
+   SHAPE HELPER
+   ============================================================ */
+function shapeEl(shape, size){
+  const cls = size==='lg' ? ('shape-lg shape-'+shape) : ('shape-'+shape);
+  return '<span class="'+cls+'"></span>';
+}
+
+/* ============================================================
+   SIDEBAR
+   ============================================================ */
+function renderSidebar(){
+  const sb = document.getElementById('sidebar');
+  const onOverview = state.view==='dashboard' || state.view==='unit';
+
+  sb.innerHTML =
+    '<div class="brand"><div class="display">GERMAN<br>A1</div><div class="sub">Self-study</div></div>'+
+    '<div class="nav-group">'+
+      '<div class="nav-group-label">Overview</div>'+
+      '<button class="nav-item'+(onOverview?' active':'')+'" onclick="go(\'dashboard\')">'+shapeEl('circle')+'<span>Dashboard & units</span></button>'+
+    '</div>'+
+    '<div class="nav-group">'+
+      '<div class="nav-group-label">Basics</div>'+
+      '<button class="nav-item'+(state.view==='pronunciation'?' active':'')+'" onclick="go(\'pronunciation\')">'+shapeEl('square')+'<span>Pronunciation</span></button>'+
+      '<button class="nav-item'+(state.view==='grammar'?' active':'')+'" onclick="go(\'grammar\')">'+shapeEl('triangle')+'<span>Grammar</span></button>'+
+    '</div>'+
+    '<div class="nav-group">'+
+      '<div class="nav-group-label">Practice</div>'+
+      '<button class="nav-item'+(state.view==='flashcards'?' active':'')+'" onclick="go(\'flashcards\')">'+shapeEl('circle')+'<span>Flashcards</span></button>'+
+      '<button class="nav-item'+(state.view==='typing'?' active':'')+'" onclick="go(\'typing\')">'+shapeEl('square')+'<span>Typing test</span></button>'+
+    '</div>';
+}
+
+function go(view){ state.view=view; state.unitId=null; closeMobileSidebar(); render(); window.scrollTo(0,0); }
+function goUnit(id){ state.view='unit'; state.unitId=id; state.quizIndex=0; state.quizScore=0; state.quizAnswered=false; state.quizSelected=null; closeMobileSidebar(); render(); window.scrollTo(0,0); }
+function toggleSidebar(){ document.getElementById('sidebar').classList.toggle('open'); document.getElementById('overlay').classList.toggle('show'); }
+function closeMobileSidebar(){ document.getElementById('sidebar').classList.remove('open'); document.getElementById('overlay').classList.remove('show'); }
+
+/* ============================================================
+   DASHBOARD
+   ============================================================ */
+function renderDashboard(){
+  const totalCards = allVocab().length;
+  const masteredCards = Object.values(progress.cards).filter(c=>c.box>=4).length;
+  const completedCount = progress.completedUnits.length;
+  const lvl = levelInfo(progress.typing.totalCorrect);
+  const lvlPct = Math.round((lvl.into/lvl.size)*100);
+
+  const tiles = UNITS.map(u=>{
+    const done = progress.completedUnits.includes(u.id);
+    const status = done ? '<span class="tile-status done">Completed</span>' : '<span class="tile-status progress">Not started</span>';
+    return '<div class="unit-tile" onclick="goUnit('+u.id+')">'+
+      (done ? '<div class="stamp">Done</div>' : '')+
+      '<div class="tile-top">'+shapeEl(u.shape,'lg')+'<span class="tile-num">UNIT '+String(u.id).padStart(2,'0')+'</span></div>'+
+      '<h3>'+u.titleEn+'</h3>'+
+      '<div class="tile-sub">"'+u.titleDe+'"</div>'+
+      status+
+    '</div>';
+  }).join('');
+
+  document.getElementById('main').innerHTML =
+    '<p style="font-family:\'IBM Plex Mono\',monospace;font-size:14px;color:var(--blue);margin-bottom:6px;">Hi '+displayName()+', willkommen zurück!</p>'+
+    '<span class="eyebrow">Self-paced German</span>'+
+    '<h1 style="font-size:36px;">German A1</h1>'+
+    '<p class="lead">Ten units, a pronunciation guide, a grammar reference, a flashcard system, and a typing test you can keep coming back to. No accounts, no time limit — work through it at your own pace.</p>'+
+    '<div class="stats-row">'+
+      '<div class="stat-box"><div class="num">'+completedCount+' / '+UNITS.length+'</div><div class="label">Units completed</div></div>'+
+      '<div class="stat-box"><div class="num">'+masteredCards+' / '+totalCards+'</div><div class="label">Words mastered</div></div>'+
+      '<div class="stat-box"><div class="num">Level '+lvl.level+'</div><div class="label">Typing test · '+lvl.into+'/'+lvl.size+' to level '+(lvl.level+1)+'</div><div class="level-bar-track" style="margin-top:8px;"><div class="level-bar-fill" style="width:'+lvlPct+'%;"></div></div></div>'+
+    '</div>'+
+    '<hr class="rule">'+
+    '<h2 class="section-title">Units</h2>'+
+    '<div class="unit-grid">'+tiles+'</div>'+
+    '<div class="footer-note">Your progress saves automatically — no cookies needed. <button class="reset-link" onclick="resetProgress()">Reset progress</button></div>';
+}
+
+/* ============================================================
+   PRONUNCIATION
+   ============================================================ */
+function renderPronunciation(){
+  const sections = PRON_SECTIONS.map(s=>{
+    const rows = s.rows.map(r=>'<tr><td class="mono">'+r.combo+'</td><td>'+r.sound+'</td><td><em>'+r.ex+'</em></td></tr>').join('');
+    return '<div class="pron-section"><h2>'+s.title+'</h2><table class="gram-table"><tr><th>Letter(s)</th><th>Sounds like</th><th>Example</th></tr>'+rows+'</table></div>';
+  }).join('');
+
+  document.getElementById('main').innerHTML =
+    '<span class="eyebrow">Basics</span>'+
+    '<h1 style="font-size:30px;">Pronunciation</h1>'+
+    '<p class="lead">German spelling is far more consistent than English — once you learn these patterns, you can pronounce almost any word correctly on sight.</p>'+
+    '<hr class="rule">'+
+    sections;
+}
+
+/* ============================================================
+   GRAMMAR REFERENCE
+   ============================================================ */
+function renderGrammarRef(){
+  const blocks = GRAMMAR_REF.map(g=>'<div class="grammar-note" style="border-left-color:var(--ink);"><h3 style="color:var(--ink);">'+g.title+'</h3>'+g.html+'</div>').join('');
+  document.getElementById('main').innerHTML =
+    '<span class="eyebrow">Basics</span>'+
+    '<h1 style="font-size:30px;">Grammar reference</h1>'+
+    '<p class="lead">Every core table from all ten units, gathered in one place for quick lookup.</p>'+
+    '<hr class="rule">'+
+    blocks;
+}
+
+/* ============================================================
+   UNIT VIEW + QUIZ
+   ============================================================ */
+function renderUnit(){
+  const u = UNITS.find(x=>x.id===state.unitId);
+  if(!u){ go('dashboard'); return; }
+
+  const vocabHtml = u.vocab.map(v=>'<div class="vocab-card"><div class="de">'+v.de+'</div><div class="pron mono">'+v.pron+'</div><div class="en">'+v.en+'</div></div>').join('');
+  const grammarHtml = u.grammar.map(g=>'<div class="grammar-note"><h3>'+g.title+'</h3><p>'+g.body+'</p></div>').join('');
+  const dialogueHtml = u.dialogue.map(l=>'<div class="line"><div class="speaker">'+l.sp.toUpperCase()+'</div><div><div class="de-line">'+l.de+'</div><div class="en-line">'+l.en+'</div></div></div>').join('');
+
+  const done = progress.completedUnits.includes(u.id);
+  const idx = UNITS.findIndex(x=>x.id===u.id);
+  const prevUnit = idx>0 ? UNITS[idx-1] : null;
+  const nextUnit = idx<UNITS.length-1 ? UNITS[idx+1] : null;
+
+  document.getElementById('main').innerHTML =
+    '<span class="eyebrow">Unit '+String(u.id).padStart(2,'0')+' of '+UNITS.length+'</span>'+
+    '<div class="unit-header">'+shapeEl(u.shape,'lg')+'<div><h1>'+u.titleEn+'</h1><div class="unit-sub">"'+u.titleDe+'"</div></div></div>'+
+    (done ? '<p style="color:var(--blue);font-weight:700;font-family:\'IBM Plex Mono\',monospace;font-size:13px;text-transform:uppercase;">✓ Good job, '+displayName()+' — marked as complete</p>':'')+
+    '<hr class="rule">'+
+    '<h2 class="section-title">Vocabulary</h2>'+
+    '<div class="grid grid-vocab">'+vocabHtml+'</div>'+
+    '<h2 class="section-title">Grammar</h2>'+
+    grammarHtml+
+    '<h2 class="section-title">Dialogue</h2>'+
+    '<div class="dialogue">'+dialogueHtml+'</div>'+
+    '<h2 class="section-title">Test yourself</h2>'+
+    '<div class="card" id="quiz-host">'+quizHtml(u)+'</div>'+
+    '<hr class="rule">'+
+    '<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;">'+
+      (prevUnit ? '<button class="btn" onclick="goUnit('+prevUnit.id+')">← '+prevUnit.titleEn+'</button>' : '<span></span>')+
+      (!done ? '<button class="btn btn-yellow" onclick="markComplete('+u.id+')">Mark as complete</button>' : '')+
+      (nextUnit ? '<button class="btn" onclick="goUnit('+nextUnit.id+')">'+nextUnit.titleEn+' →</button>' : '<span></span>')+
+    '</div>';
+}
+
+function quizHtml(u){
+  if(state.quizIndex >= u.quiz.length){
+    const pct = Math.round((state.quizScore/u.quiz.length)*100);
+    return '<div class="score-screen"><div class="eyebrow">Result</div><div class="big-score">'+state.quizScore+' / '+u.quiz.length+'</div>'+
+      '<p class="lead" style="margin:10px auto;font-weight:700;">Good job, '+displayName()+'!</p>'+
+      '<p class="lead" style="margin:6px auto;">'+pct+'% correct</p>'+
+      '<div style="display:flex;gap:12px;justify-content:center;margin-top:18px;flex-wrap:wrap;">'+
+      '<button class="btn" onclick="restartQuiz()">Try again</button>'+
+      (!progress.completedUnits.includes(u.id) ? '<button class="btn btn-primary" onclick="markComplete('+u.id+')">Mark as complete</button>' : '')+
+      '</div></div>';
+  }
+  const q = u.quiz[state.quizIndex];
+  const opts = q.opts.map((o,i)=>{
+    let cls = 'quiz-opt';
+    if(state.quizAnswered){
+      if(i===q.a) cls+=' correct';
+      else if(i===state.quizSelected) cls+=' incorrect';
+      else cls+=' disabled-opt';
+    }
+    return '<button class="'+cls+'" '+(state.quizAnswered?'disabled':'')+' onclick="answerQuiz('+i+')">'+o+'</button>';
+  }).join('');
+
+  return '<div class="quiz-progress">Question '+(state.quizIndex+1)+' of '+u.quiz.length+' · Score: '+state.quizScore+'</div>'+
+    '<div class="quiz-q"><div class="q-text">'+q.q+'</div>'+opts+'</div>'+
+    (state.quizAnswered ? '<div class="quiz-feedback">'+q.ex+'</div><div style="margin-top:16px;"><button class="btn btn-primary" onclick="nextQuestion()">Next →</button></div>' : '');
+}
+
+function answerQuiz(i){
+  if(state.quizAnswered) return;
+  const u = UNITS.find(x=>x.id===state.unitId);
+  const q = u.quiz[state.quizIndex];
+  state.quizSelected = i;
+  state.quizAnswered = true;
+  if(i===q.a) state.quizScore++;
+  document.getElementById('quiz-host').innerHTML = quizHtml(u);
+}
+function nextQuestion(){
+  state.quizIndex++; state.quizAnswered=false; state.quizSelected=null;
+  const u = UNITS.find(x=>x.id===state.unitId);
+  document.getElementById('quiz-host').innerHTML = quizHtml(u);
+}
+function restartQuiz(){
+  state.quizIndex=0; state.quizScore=0; state.quizAnswered=false; state.quizSelected=null;
+  const u = UNITS.find(x=>x.id===state.unitId);
+  document.getElementById('quiz-host').innerHTML = quizHtml(u);
+}
+async function markComplete(id){
+  if(!progress.completedUnits.includes(id)) progress.completedUnits.push(id);
+  await saveProgress();
+  render();
+}
+
+/* ============================================================
+   FLASHCARDS
+   ============================================================ */
+function buildFlashQueue(practiceAll){
+  const all = allVocab();
+  let due = all.filter(c => practiceAll || isDue(c.id));
+  // shuffle
+  for(let i=due.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [due[i],due[j]]=[due[j],due[i]]; }
+  return due;
+}
+
+function renderFlashcards(){
+  if(state.flashQueue.length===0 && !state.flashStarted){
+    state.flashQueue = buildFlashQueue(false);
+    state.flashPos = 0;
+    state.flashFlipped = false;
+    state.flashPracticeMode = false;
+  }
+  document.getElementById('main').innerHTML = flashHtml();
+}
+
+function flashHtml(){
+  const total = allVocab().length;
+  const dueCount = allVocab().filter(c=>isDue(c.id)).length;
+
+  if(state.flashQueue.length===0){
+    return '<span class="eyebrow">Practice</span><h1 style="font-size:30px;">Flashcards</h1>'+
+      '<p class="lead">'+total+' words total · '+dueCount+' due today</p><hr class="rule">'+
+      '<div class="empty-state"><h3 style="margin-bottom:10px;">Nice, '+displayName()+' — all done for today!</h3>'+
+      '<p style="color:var(--ink-soft);margin-bottom:18px;">You\'ve reviewed every card that\'s due. Come back tomorrow, or practise the full deck anyway.</p>'+
+      '<button class="btn btn-primary" onclick="startPracticeAll()">Practise all anyway</button></div>';
+  }
+
+  if(state.flashPos >= state.flashQueue.length){
+    return '<span class="eyebrow">Practice</span><h1 style="font-size:30px;">Flashcards</h1><hr class="rule">'+
+      '<div class="empty-state"><h3 style="margin-bottom:10px;">Good job, '+displayName()+'!</h3>'+
+      '<p style="color:var(--ink-soft);margin-bottom:18px;">You reviewed '+state.flashQueue.length+' cards this session.</p>'+
+      '<button class="btn btn-primary" onclick="restartFlash()">Start new session</button></div>';
+  }
+
+  const card = state.flashQueue[state.flashPos];
+  return '<span class="eyebrow">Practice</span><h1 style="font-size:30px;">Flashcards</h1>'+
+    '<p class="lead">'+total+' words total · '+dueCount+' due today</p><hr class="rule">'+
+    '<div class="flash-wrap">'+
+    '<div class="flash-stage">Card '+(state.flashPos+1)+' of '+state.flashQueue.length+'</div>'+
+    '<div class="flashcard'+(state.flashFlipped?' flipped':'')+'" onclick="flipFlash()">'+
+      '<div class="flashcard-inner">'+
+        '<div class="flash-face front"><div class="word">'+card.de+'</div><div class="pron mono">'+card.pron+'</div><div class="hint">Tap to flip</div></div>'+
+        '<div class="flash-face back"><div class="en">'+card.en+'</div><div class="hint">Tap to flip back</div></div>'+
+      '</div>'+
+    '</div>'+
+    (state.flashFlipped ?
+      '<div class="flash-actions"><button class="btn" onclick="gradeFlash(false)">Again</button><button class="btn btn-primary" onclick="gradeFlash(true)">I know it</button></div>'
+      : '<p style="color:var(--ink-soft);font-size:13px;">Click the card to see the translation.</p>')+
+    '</div>';
+}
+
+function flipFlash(){ state.flashFlipped = !state.flashFlipped; document.getElementById('main').innerHTML = flashHtml(); }
+
+async function gradeFlash(knew){
+  const card = state.flashQueue[state.flashPos];
+  const cur = cardState(card.id);
+  let box = cur.box;
+  if(knew){ box = Math.min(box+1, BOX_INTERVALS_DAYS.length-1); }
+  else { box = 0; }
+  const due = Date.now() + BOX_INTERVALS_DAYS[box]*86400000;
+  progress.cards[card.id] = { box, due };
+  await saveProgress();
+  state.flashFlipped = false;
+  state.flashPos++;
+  document.getElementById('main').innerHTML = flashHtml();
+}
+
+function startPracticeAll(){
+  state.flashQueue = buildFlashQueue(true);
+  state.flashPos = 0;
+  state.flashFlipped = false;
+  state.flashPracticeMode = true;
+  document.getElementById('main').innerHTML = flashHtml();
+}
+function restartFlash(){
+  state.flashQueue = buildFlashQueue(state.flashPracticeMode);
+  state.flashPos = 0;
+  state.flashFlipped = false;
+  document.getElementById('main').innerHTML = flashHtml();
+}
+
+/* ============================================================
+   TYPING TEST
+   ============================================================ */
+function renderTyping(){
+  document.getElementById('main').innerHTML = typingViewHtml();
+  const input = document.getElementById('typingInput');
+  if(input) input.focus();
+}
+
+function typingViewHtml(){
+  if(!state.typingQueue || state.typingQueue.length===0) return typingSetupHtml();
+  if(state.typingPos >= state.typingQueue.length) return typingResultHtml();
+  return typingQuestionHtml();
+}
+
+function typingSetupHtml(){
+  const unitOptions = '<option value="all">All units</option>'+UNITS.map(u=>'<option value="'+u.id+'">Unit '+String(u.id).padStart(2,'0')+' — '+u.titleEn+'</option>').join('');
+  const lvl = levelInfo(progress.typing.totalCorrect);
+  return '<span class="eyebrow">Practice</span><h1 style="font-size:30px;">Typing test</h1>'+
+    '<p class="lead">You\'ll see an English word and type the German translation. Umlauts are optional — "ue" counts the same as "ü", "ss" the same as "ß".</p>'+
+    '<hr class="rule">'+
+    '<div class="type-setup">'+
+      '<div class="level-pill" style="color:var(--ink);justify-content:center;margin-bottom:18px;">'+shapeEl('square')+'<span>Level '+lvl.level+' · '+progress.typing.totalCorrect+' correct words total · Best streak: '+progress.typing.bestStreak+'</span></div>'+
+      '<div class="type-row">'+
+        '<div class="type-field">Unit<select id="typingUnitSelect">'+unitOptions+'</select></div>'+
+        '<div class="type-field">Round<select id="typingLengthSelect"><option value="10">10 words</option><option value="20">20 words</option><option value="999">All available</option></select></div>'+
+      '</div>'+
+      '<button class="btn btn-primary" onclick="startTypingRound()">Start round</button>'+
+    '</div>';
+}
+
+function typingQuestionHtml(){
+  const card = state.typingQueue[state.typingPos];
+  let inputCls = 'type-input';
+  let feedback = '';
+  if(state.typingAnswered){
+    inputCls += state.typingLastCorrect ? ' correct-input' : ' incorrect-input';
+    feedback = state.typingLastCorrect
+      ? '<div class="type-feedback ok">Correct!</div>'
+      : '<div class="type-feedback bad">Not quite.<span class="answer-detail">Correct answer: <strong>'+card.de+'</strong> ('+card.pron+')</span></div>';
+  }
+  return '<span class="eyebrow">Practice</span><h1 style="font-size:30px;">Typing test</h1>'+
+    '<div class="quiz-progress">Word '+(state.typingPos+1)+' of '+state.typingQueue.length+' · Correct: '+state.typingScore+' · Streak: '+state.typingStreak+'</div>'+
+    '<div class="type-card">'+
+      '<div class="eyebrow">Translate into German</div>'+
+      '<div class="type-prompt">'+card.en+'</div>'+
+      '<input id="typingInput" class="'+inputCls+'" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="..." '+(state.typingAnswered?'disabled':'')+' onkeydown="if(event.key===\'Enter\')submitTyping()">'+
+      feedback+
+      '<div style="margin-top:20px;">'+
+        (state.typingAnswered
+          ? '<button class="btn btn-primary" onclick="nextTypingQuestion()">Next →</button>'
+          : '<button class="btn btn-primary" onclick="submitTyping()">Check</button>')+
+      '</div>'+
+    '</div>';
+}
+
+function typingResultHtml(){
+  const total = state.typingQueue.length;
+  const pct = total>0 ? Math.round((state.typingScore/total)*100) : 0;
+  const elapsedMs = Date.now() - state.typingStartTime;
+  const mins = Math.floor(elapsedMs/60000);
+  const secs = Math.floor((elapsedMs%60000)/1000);
+  const lvl = levelInfo(progress.typing.totalCorrect);
+  const mistakesHtml = state.typingMistakes.length===0
+    ? '<p style="color:var(--ink-soft);margin-top:14px;">No mistakes — well done!</p>'
+    : '<table class="mistake-table"><tr><th>English</th><th>Your answer</th><th>Correct</th></tr>'+
+      state.typingMistakes.map(m=>'<tr><td>'+m.en+'</td><td class="given">'+(m.given||'(blank)')+'</td><td class="correct-ans">'+m.de+'</td></tr>').join('')+
+      '</table>';
+
+  return '<span class="eyebrow">Practice</span><h1 style="font-size:30px;">Typing test</h1>'+
+    '<div class="score-screen">'+
+      '<div class="eyebrow">Result</div>'+
+      '<div class="big-score">'+state.typingScore+' / '+total+'</div>'+
+      '<p class="lead" style="margin:10px auto;font-weight:700;">Good job, '+displayName()+'!</p>'+
+      '<p class="lead" style="margin:6px auto;">'+pct+'% correct · '+mins+':'+String(secs).padStart(2,'0')+' · Best streak this round: '+state.typingBestStreakSession+'</p>'+
+      '<p class="lead" style="margin:6px auto;">Now level '+lvl.level+' — '+lvl.into+'/'+lvl.size+' to the next level.</p>'+
+      '<div style="display:flex;gap:12px;justify-content:center;margin-top:18px;flex-wrap:wrap;">'+
+        '<button class="btn btn-primary" onclick="resetTypingSetup()">New round</button>'+
+      '</div>'+
+    '</div>'+
+    mistakesHtml;
+}
+
+function startTypingRound(){
+  const unitSel = document.getElementById('typingUnitSelect').value;
+  const lenSel = parseInt(document.getElementById('typingLengthSelect').value, 10);
+  let pool = allVocab();
+  if(unitSel !== 'all'){ pool = pool.filter(c=>c.unitId === parseInt(unitSel,10)); }
+  pool = shuffleArray(pool.slice());
+  state.typingQueue = pool.slice(0, Math.min(lenSel, pool.length));
+  state.typingPos = 0;
+  state.typingScore = 0;
+  state.typingStreak = 0;
+  state.typingBestStreakSession = 0;
+  state.typingMistakes = [];
+  state.typingAnswered = false;
+  state.typingStartTime = Date.now();
+  renderTyping();
+}
+
+function submitTyping(){
+  if(state.typingAnswered) return;
+  const input = document.getElementById('typingInput');
+  const given = input ? input.value : '';
+  const card = state.typingQueue[state.typingPos];
+  const ok = given.trim()!=='' && normalizeDe(given) === normalizeDe(card.de);
+  state.typingAnswered = true;
+  state.typingLastCorrect = ok;
+  if(ok){
+    state.typingScore++;
+    state.typingStreak++;
+    state.typingBestStreakSession = Math.max(state.typingBestStreakSession, state.typingStreak);
+  } else {
+    state.typingStreak = 0;
+    state.typingMistakes.push({ en:card.en, de:card.de, given:given.trim() });
+  }
+  renderTyping();
+}
+
+async function nextTypingQuestion(){
+  state.typingPos++;
+  state.typingAnswered = false;
+  if(state.typingPos >= state.typingQueue.length){
+    await finishTypingRound();
+  }
+  renderTyping();
+}
+
+async function finishTypingRound(){
+  progress.typing.totalCorrect += state.typingScore;
+  progress.typing.totalAttempts += state.typingQueue.length;
+  progress.typing.bestStreak = Math.max(progress.typing.bestStreak, state.typingBestStreakSession);
+  await saveProgress();
+}
+
+function resetTypingSetup(){
+  state.typingQueue = [];
+  state.typingPos = 0;
+  renderTyping();
+}
+
+/* ============================================================
+   MAIN RENDER DISPATCH
+   ============================================================ */
+function render(){
+  renderSidebar();
+  if(state.view==='dashboard') renderDashboard();
+  else if(state.view==='pronunciation') renderPronunciation();
+  else if(state.view==='grammar') renderGrammarRef();
+  else if(state.view==='unit') renderUnit();
+  else if(state.view==='flashcards') renderFlashcards();
+  else if(state.view==='typing') renderTyping();
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+(async function init(){
+  await loadProgress();
+  if(!progress.userName){ showNameGate(); } else { render(); }
+})();
+</script>
+</body>
+</html>
